@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cart — NOIR ATELIER</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { 'rose-gold': '#E0AFA0', 'luxury-gold': '#D4AF37', charcoal: '#1A1A1A', 'dark-gray': '#2A2A2A' },
+          fontFamily: { display: ['Playfair Display', 'serif'], editorial: ['Cormorant Garamond', 'serif'], body: ['Inter', 'sans-serif'], accent: ['Outfit', 'sans-serif'] },
+        },
+      },
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500&family=Outfit:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="font-body">
+
+  <div id="loader" class="loader">
+    <div class="loader-logo font-display tracking-widest">NOIR ATELIER</div>
+    <div class="loader-bar"></div>
+  </div>
+
+  <header class="nav-header scrolled">
+    <div class="max-w-[1920px] mx-auto flex items-center justify-between">
+      <button id="mobileMenuOpen" class="lg:hidden text-white" aria-label="Open menu"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M3 12h18M3 6h18M3 18h18"/></svg></button>
+      <nav class="hidden lg:flex items-center gap-8">
+        <a href="shop.html" class="nav-link">Shop</a>
+        <a href="shop.html?category=Luxury+Watches" class="nav-link">Watches</a>
+        <a href="shop.html?category=Handbags" class="nav-link">Handbags</a>
+      </nav>
+      <a href="index.html" class="font-display text-xl lg:text-2xl tracking-[0.3em] absolute left-1/2 -translate-x-1/2">NOIR</a>
+      <div class="flex items-center gap-5">
+        <button data-search-open class="text-white/70 hover:text-white transition-colors" aria-label="Search"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg></button>
+        <a href="cart.html" class="relative text-white hover:text-white transition-colors" aria-label="Cart"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg><span class="cart-badge hidden">0</span></a>
+      </div>
+    </div>
+  </header>
+
+  <div id="mobileMenu" class="mobile-menu">
+    <button id="mobileMenuClose" class="absolute top-6 right-6 text-white" aria-label="Close menu"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+    <a href="index.html" class="mobile-menu-link">Home</a>
+    <a href="shop.html" class="mobile-menu-link">Shop</a>
+    <a href="cart.html" class="mobile-menu-link">Cart</a>
+  </div>
+
+  <div id="searchOverlay" class="search-overlay">
+    <button id="searchClose" class="absolute top-6 right-6 text-white/60 hover:text-white transition-colors" aria-label="Close search"><svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+    <div class="flex-1 flex flex-col justify-center">
+      <input id="searchInput" type="text" class="search-input" placeholder="Search luxury..." autocomplete="off">
+      <div id="searchResults" class="search-results"></div>
+    </div>
+  </div>
+
+  <main class="pt-32 pb-24 px-6 lg:px-12 max-w-[1400px] mx-auto">
+    <div class="reveal">
+      <p class="section-label">Your Selection</p>
+      <h1 class="section-title mb-12">Shopping Bag</h1>
+    </div>
+
+    <div id="emptyCart" class="hidden text-center py-24 reveal">
+      <p class="font-display text-3xl text-white/30 mb-4">Your bag is empty</p>
+      <p class="font-body text-white/40 mb-8">Discover our curated collection of luxury pieces.</p>
+      <a href="shop.html" class="btn-luxury">Continue Shopping</a>
+    </div>
+
+    <div id="cartContent" class="grid lg:grid-cols-3 gap-12">
+      <div class="lg:col-span-2">
+        <div id="cartItems" class="space-y-8"></div>
+      </div>
+      <div class="lg:col-span-1">
+        <div class="bg-charcoal p-8 sticky top-32 reveal">
+          <h2 class="font-display text-2xl mb-8">Order Summary</h2>
+
+          <div class="space-y-4 mb-6">
+            <div class="flex justify-between font-body text-sm">
+              <span class="text-white/50">Subtotal</span>
+              <span id="subtotal">$0</span>
+            </div>
+            <div class="flex justify-between font-body text-sm">
+              <span class="text-white/50">Shipping</span>
+              <span id="shipping" class="text-rose-gold">Complimentary</span>
+            </div>
+            <div class="flex justify-between font-body text-sm hidden" id="discountRow">
+              <span class="text-white/50">Discount</span>
+              <span id="discountAmount" class="text-rose-gold">-$0</span>
+            </div>
+          </div>
+
+          <div class="border-t border-white/6 pt-6 mb-8">
+            <div class="flex justify-between">
+              <span class="font-display text-xl">Total</span>
+              <span class="font-display text-xl text-rose-gold" id="total">$0</span>
+            </div>
+          </div>
+
+          <div class="mb-8">
+            <p class="font-accent text-xs tracking-widest uppercase text-white/40 mb-3">Coupon Code</p>
+            <div class="flex gap-2">
+              <input type="text" id="couponInput" placeholder="Enter code" class="luxury-input flex-1 text-sm">
+              <button id="applyCoupon" class="btn-luxury px-6 py-3 text-xs">Apply</button>
+            </div>
+            <p class="font-body text-xs text-white/30 mt-2">Try: LUXURY20, NOIR15, ELITE10</p>
+          </div>
+
+          <a href="checkout.html" id="checkoutBtn" class="btn-luxury-filled btn-luxury w-full block text-center mb-4">Proceed to Checkout</a>
+          <a href="shop.html" class="font-accent text-xs tracking-widest uppercase text-white/40 hover:text-rose-gold transition-colors block text-center">Continue Shopping</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="border-t border-white/6 py-12 px-6 text-center">
+    <p class="font-body text-xs text-white/30">&copy; 2026 NOIR ATELIER. All rights reserved.</p>
+  </footer>
+
+  <script src="js/products.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    let discountRate = 0;
+
+    function renderCart() {
+      const cart = getCart();
+      const itemsEl = document.getElementById('cartItems');
+      const emptyEl = document.getElementById('emptyCart');
+      const contentEl = document.getElementById('cartContent');
+
+      if (cart.length === 0) {
+        emptyEl.classList.remove('hidden');
+        contentEl.classList.add('hidden');
+        return;
+      }
+
+      emptyEl.classList.add('hidden');
+      contentEl.classList.remove('hidden');
+
+      itemsEl.innerHTML = cart.map(item => `
+        <div class="flex gap-6 pb-8 border-b border-white/6 reveal" data-id="${item.id}">
+          <a href="product.html?id=${item.id}" class="w-32 lg:w-40 flex-shrink-0 aspect-[3/4] overflow-hidden bg-charcoal">
+            <img src="${item.image}" alt="${item.name}" class="w-full h-full object-cover" loading="lazy">
+          </a>
+          <div class="flex-1 flex flex-col justify-between py-2">
+            <div>
+              <p class="font-accent text-xs tracking-widest uppercase text-white/40">${item.brand}</p>
+              <h3 class="font-display text-xl mt-1"><a href="product.html?id=${item.id}" class="hover:text-rose-gold transition-colors">${item.name}</a></h3>
+              <p class="text-rose-gold font-body mt-2">${formatPrice(item.price)}</p>
+            </div>
+            <div class="flex items-center justify-between mt-4">
+              <div class="qty-control">
+                <button class="qty-btn" onclick="updateCartQuantity(${item.id}, ${item.quantity - 1}); renderCart();" aria-label="Decrease">−</button>
+                <span class="qty-value">${item.quantity}</span>
+                <button class="qty-btn" onclick="updateCartQuantity(${item.id}, ${item.quantity + 1}); renderCart();" aria-label="Increase">+</button>
+              </div>
+              <button onclick="removeFromCart(${item.id}); renderCart();" class="font-accent text-xs tracking-widest uppercase text-white/40 hover:text-rose-gold transition-colors">Remove</button>
+            </div>
+          </div>
+          <div class="hidden lg:block text-right py-2">
+            <p class="font-display text-lg">${formatPrice(item.price * item.quantity)}</p>
+          </div>
+        </div>`).join('');
+
+      updateSummary();
+      initScrollReveal();
+    }
+
+    function updateSummary() {
+      const subtotal = getCartTotal();
+      const discount = subtotal * discountRate;
+      const total = subtotal - discount;
+
+      document.getElementById('subtotal').textContent = formatPrice(subtotal);
+      document.getElementById('total').textContent = formatPrice(total);
+
+      const discountRow = document.getElementById('discountRow');
+      if (discountRate > 0) {
+        discountRow.classList.remove('hidden');
+        document.getElementById('discountAmount').textContent = `-${formatPrice(discount)}`;
+      } else {
+        discountRow.classList.add('hidden');
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderCart();
+
+      document.getElementById('applyCoupon').addEventListener('click', () => {
+        const code = document.getElementById('couponInput').value;
+        discountRate = applyCoupon(code);
+        updateSummary();
+      });
+    });
+  </script>
+</body>
+</html>

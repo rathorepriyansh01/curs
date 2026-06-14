@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NOIR ATELIER — Luxury Fashion House</title>
+  <meta name="description" content="Discover the world of NOIR ATELIER — luxury watches, designer fashion, and premium accessories.">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'rose-gold': '#E0AFA0',
+            'luxury-gold': '#D4AF37',
+            charcoal: '#1A1A1A',
+            'dark-gray': '#2A2A2A',
+          },
+          fontFamily: {
+            display: ['Playfair Display', 'serif'],
+            editorial: ['Cormorant Garamond', 'serif'],
+            body: ['Inter', 'sans-serif'],
+            accent: ['Outfit', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500&family=Outfit:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="font-body">
+
+  <!-- Loading Screen -->
+  <div id="loader" class="loader">
+    <div class="loader-logo font-display tracking-widest">NOIR ATELIER</div>
+    <div class="loader-bar"></div>
+  </div>
+
+  <!-- Navigation -->
+  <header class="nav-header">
+    <div class="max-w-[1920px] mx-auto flex items-center justify-between">
+      <button id="mobileMenuOpen" class="lg:hidden text-white" aria-label="Open menu">
+        <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+      </button>
+      <nav class="hidden lg:flex items-center gap-8">
+        <a href="shop.html" class="nav-link">Shop</a>
+        <a href="shop.html?category=Luxury+Watches" class="nav-link">Watches</a>
+        <a href="shop.html?category=Handbags" class="nav-link">Handbags</a>
+      </nav>
+      <a href="index.html" class="font-display text-xl lg:text-2xl tracking-[0.3em] absolute left-1/2 -translate-x-1/2">NOIR</a>
+      <div class="flex items-center gap-5">
+        <button data-search-open class="text-white/70 hover:text-white transition-colors" aria-label="Search">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        </button>
+        <a href="cart.html" class="relative text-white/70 hover:text-white transition-colors" aria-label="Cart">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span class="cart-badge hidden">0</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Menu -->
+  <div id="mobileMenu" class="mobile-menu">
+    <button id="mobileMenuClose" class="absolute top-6 right-6 text-white" aria-label="Close menu">
+      <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg>
+    </button>
+    <a href="index.html" class="mobile-menu-link">Home</a>
+    <a href="shop.html" class="mobile-menu-link">Shop</a>
+    <a href="cart.html" class="mobile-menu-link">Cart</a>
+  </div>
+
+  <!-- Search Overlay -->
+  <div id="searchOverlay" class="search-overlay">
+    <button id="searchClose" class="absolute top-6 right-6 text-white/60 hover:text-white transition-colors" aria-label="Close search">
+      <svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg>
+    </button>
+    <div class="flex-1 flex flex-col justify-center">
+      <input id="searchInput" type="text" class="search-input" placeholder="Search luxury..." autocomplete="off">
+      <div id="searchResults" class="search-results"></div>
+    </div>
+  </div>
+
+  <main>
+    <!-- Hero Carousel -->
+    <section class="hero-carousel" id="heroCarousel">
+      <div class="hero-progress"></div>
+    </section>
+
+    <!-- Marquee -->
+    <div class="marquee">
+      <div class="marquee-content">
+        <span>Free Worldwide Shipping</span>
+        <span>·</span>
+        <span>Complimentary Gift Wrapping</span>
+        <span>·</span>
+        <span>Autumn Winter 2026 Collection</span>
+        <span>·</span>
+        <span>Exclusive Member Access</span>
+        <span>·</span>
+        <span>Crafted with Excellence</span>
+        <span>·</span>
+        <span>Free Worldwide Shipping</span>
+        <span>·</span>
+        <span>Complimentary Gift Wrapping</span>
+        <span>·</span>
+        <span>Autumn Winter 2026 Collection</span>
+        <span>·</span>
+        <span>Exclusive Member Access</span>
+        <span>·</span>
+        <span>Crafted with Excellence</span>
+        <span>·</span>
+      </div>
+    </div>
+
+    <!-- New Collection -->
+    <section class="py-24 lg:py-32 px-6 lg:px-12 max-w-[1920px] mx-auto">
+      <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+        <div class="reveal-left">
+          <p class="section-label">New Collection</p>
+          <h2 class="section-title">Autumn Winter<br><em class="font-editorial italic text-rose-gold">2026</em></h2>
+          <div class="section-divider"></div>
+          <p class="font-body text-white/60 leading-relaxed max-w-md mb-8">
+            A curated selection of timeless pieces that define modern luxury. Each garment is a testament to exceptional craftsmanship and uncompromising quality.
+          </p>
+          <a href="shop.html" class="btn-luxury">Explore Collection</a>
+        </div>
+        <div class="reveal-right relative">
+          <div class="aspect-[4/5] overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1483985988355-763728e9e0a6?w=800&q=80" alt="Autumn Winter Collection" class="w-full h-full object-cover" loading="lazy">
+          </div>
+          <div class="absolute -bottom-6 -left-6 w-48 h-48 border border-rose-gold/30 hidden lg:block"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section class="py-24 lg:py-32 bg-charcoal">
+      <div class="px-6 lg:px-12 max-w-[1920px] mx-auto">
+        <div class="text-center mb-16 reveal">
+          <p class="section-label">Curated Selection</p>
+          <h2 class="section-title">Featured Products</h2>
+        </div>
+        <div id="featuredProducts" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-6 gap-y-12"></div>
+        <div class="text-center mt-16 reveal">
+          <a href="shop.html" class="btn-luxury-gold btn-luxury">View All Products</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Parallax Banner -->
+    <section class="parallax-section h-[70vh] min-h-[500px] flex items-center justify-center">
+      <div class="parallax-bg" style="background-image: url('https://images.unsplash.com/photo-1445205170230-053b83016050?w=1920&q=85')"></div>
+      <div class="absolute inset-0 bg-black/60"></div>
+      <div class="relative z-10 text-center px-6 reveal-scale">
+        <p class="section-label">Seasonal Collection</p>
+        <h2 class="font-display text-5xl lg:text-7xl mb-6">The Essence of<br><em class="italic text-rose-gold">Elegance</em></h2>
+        <a href="shop.html?category=Suits" class="btn-luxury-filled btn-luxury mt-4">Discover Suits</a>
+      </div>
+    </section>
+
+    <!-- Designer Picks -->
+    <section class="py-24 lg:py-32 px-6 lg:px-12 max-w-[1920px] mx-auto">
+      <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between mb-16 reveal">
+        <div>
+          <p class="section-label">Editor's Choice</p>
+          <h2 class="section-title">Designer Picks</h2>
+        </div>
+        <p class="font-body text-white/50 max-w-sm mt-4 lg:mt-0">Hand-selected by our creative director for the discerning connoisseur.</p>
+      </div>
+      <div id="designerPicks" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-x-6 gap-y-12"></div>
+    </section>
+
+    <!-- Luxury Watches -->
+    <section class="py-24 lg:py-32 bg-charcoal">
+      <div class="px-6 lg:px-12 max-w-[1920px] mx-auto">
+        <div class="grid lg:grid-cols-2 gap-12 items-center">
+          <div class="order-2 lg:order-1 reveal-left">
+            <div class="aspect-square overflow-hidden max-w-lg mx-auto">
+              <img src="https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=800&q=80" alt="Luxury Watches" class="w-full h-full object-cover" loading="lazy">
+            </div>
+          </div>
+          <div class="order-1 lg:order-2 reveal-right">
+            <p class="section-label">Horological Excellence</p>
+            <h2 class="section-title">Luxury<br>Watches</h2>
+            <div class="section-divider"></div>
+            <p class="font-body text-white/60 leading-relaxed max-w-md mb-8">
+              Precision engineering meets timeless design. Our watch collection represents the pinnacle of horological artistry, crafted for those who appreciate the extraordinary.
+            </p>
+            <a href="shop.html?category=Luxury+Watches" class="btn-luxury">Shop Watches</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Premium Accessories -->
+    <section class="py-24 lg:py-32 px-6 lg:px-12 max-w-[1920px] mx-auto">
+      <div class="text-center mb-16 reveal">
+        <p class="section-label">Finishing Touches</p>
+        <h2 class="section-title">Premium Accessories</h2>
+      </div>
+      <div id="accessoriesProducts" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-6 gap-y-12"></div>
+    </section>
+
+    <!-- Fashion Stories -->
+    <section class="py-24 lg:py-32 bg-charcoal">
+      <div class="px-6 lg:px-12 max-w-[1920px] mx-auto">
+        <div class="text-center mb-16 reveal">
+          <p class="section-label">Editorial</p>
+          <h2 class="section-title">Fashion Stories</h2>
+        </div>
+        <div id="fashionStories" class="grid md:grid-cols-3 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-24 lg:py-32 px-6 lg:px-12 max-w-[1920px] mx-auto">
+      <div class="text-center mb-16 reveal">
+        <p class="section-label">Testimonials</p>
+        <h2 class="section-title">What They Say</h2>
+      </div>
+      <div id="testimonials" class="grid md:grid-cols-3 gap-8"></div>
+    </section>
+
+    <!-- Instagram Gallery -->
+    <section class="py-24 lg:py-32 bg-charcoal">
+      <div class="px-6 lg:px-12 max-w-[1920px] mx-auto">
+        <div class="text-center mb-12 reveal">
+          <p class="section-label">@noiratelier</p>
+          <h2 class="section-title">Follow Our Journey</h2>
+        </div>
+        <div id="instagramGallery" class="insta-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-white/6 py-16 px-6 lg:px-12">
+    <div class="max-w-[1920px] mx-auto grid md:grid-cols-4 gap-12">
+      <div>
+        <h3 class="font-display text-2xl tracking-[0.2em] mb-4">NOIR</h3>
+        <p class="font-body text-white/40 text-sm leading-relaxed">Redefining luxury fashion for the modern era. Crafted with passion, worn with pride.</p>
+      </div>
+      <div>
+        <h4 class="font-accent text-xs tracking-widest uppercase mb-6 text-white/60">Collections</h4>
+        <ul class="space-y-3">
+          <li><a href="shop.html?category=Luxury+Watches" class="font-body text-sm text-white/40 hover:text-rose-gold transition-colors">Watches</a></li>
+          <li><a href="shop.html?category=Designer+Shoes" class="font-body text-sm text-white/40 hover:text-rose-gold transition-colors">Shoes</a></li>
+          <li><a href="shop.html?category=Handbags" class="font-body text-sm text-white/40 hover:text-rose-gold transition-colors">Handbags</a></li>
+          <li><a href="shop.html?category=Perfumes" class="font-body text-sm text-white/40 hover:text-rose-gold transition-colors">Perfumes</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-accent text-xs tracking-widest uppercase mb-6 text-white/60">House</h4>
+        <ul class="space-y-3">
+          <li><a href="#" class="font-body text-sm text-white/40 hover:text-rose-gold transition-colors">Our Story</a></li>
+          <li><a href="#" class="font-body text-sm text-white/40 hover:text-rose-gold transition-colors">Craftsmanship</a></li>
+          <li><a href="#" class="font-body text-sm text-white/40 hover:text-rose-gold transition-colors">Sustainability</a></li>
+          <li><a href="#" class="font-body text-sm text-white/40 hover:text-rose-gold transition-colors">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-accent text-xs tracking-widest uppercase mb-6 text-white/60">Newsletter</h4>
+        <p class="font-body text-sm text-white/40 mb-4">Join our exclusive circle.</p>
+        <form class="flex border-b border-white/15" onsubmit="event.preventDefault(); showToast('Subscribed successfully');">
+          <input type="email" placeholder="Your email" class="flex-1 bg-transparent py-3 text-sm outline-none placeholder:text-white/30">
+          <button type="submit" class="text-rose-gold font-accent text-xs tracking-widest uppercase py-3">Join</button>
+        </form>
+      </div>
+    </div>
+    <div class="max-w-[1920px] mx-auto mt-16 pt-8 border-t border-white/6 flex flex-col md:flex-row justify-between items-center gap-4">
+      <p class="font-body text-xs text-white/30">&copy; 2026 NOIR ATELIER. All rights reserved.</p>
+      <div class="flex gap-6">
+        <a href="#" class="font-body text-xs text-white/30 hover:text-white transition-colors">Privacy</a>
+        <a href="#" class="font-body text-xs text-white/30 hover:text-white transition-colors">Terms</a>
+        <a href="#" class="font-body text-xs text-white/30 hover:text-white transition-colors">Shipping</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/products.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const carousel = document.getElementById('heroCarousel');
+      HERO_SLIDES.forEach((slide, i) => {
+        carousel.insertAdjacentHTML('beforeend', `
+          <div class="hero-slide ${i === 0 ? 'active' : ''}">
+            <img src="${slide.image}" alt="${slide.title}" loading="${i === 0 ? 'eager' : 'lazy'}">
+            <div class="hero-overlay"></div>
+            <div class="hero-content">
+              <h1 class="hero-title">${slide.title}</h1>
+              <p class="hero-subtitle">${slide.subtitle}</p>
+              <div class="hero-cta">
+                <a href="${slide.link}" class="btn-luxury-filled btn-luxury">${slide.cta}</a>
+              </div>
+            </div>
+          </div>`);
+      });
+
+      const dotsContainer = document.createElement('div');
+      dotsContainer.className = 'hero-dots';
+      HERO_SLIDES.forEach((_, i) => {
+        dotsContainer.insertAdjacentHTML('beforeend', `<button class="hero-dot ${i === 0 ? 'active' : ''}" aria-label="Slide ${i + 1}"></button>`);
+      });
+      carousel.appendChild(dotsContainer);
+
+      initHeroCarousel();
+      renderProductGrid(getFeaturedProducts().slice(0, 4), 'featuredProducts');
+      renderProductGrid(PRODUCTS.filter(p => [6, 10, 1, 5].includes(p.id)), 'designerPicks');
+      renderProductGrid(getProductsByCategory('Accessories').concat(getProductsByCategory('Sunglasses')).slice(0, 4), 'accessoriesProducts');
+
+      document.getElementById('fashionStories').innerHTML = FASHION_STORIES.map((s, i) => `
+        <a href="${s.link}" class="story-card reveal delay-${i + 1}">
+          <img src="${s.image}" alt="${s.title}" loading="lazy">
+          <div class="story-card-overlay">
+            <h3 class="font-display text-2xl">${s.title}</h3>
+          </div>
+        </a>`).join('');
+
+      document.getElementById('testimonials').innerHTML = TESTIMONIALS.map((t, i) => `
+        <div class="testimonial-card reveal delay-${i + 1}">
+          <p class="font-editorial text-xl italic text-white/80 leading-relaxed mb-8">"${t.text}"</p>
+          <div class="border-t border-white/6 pt-6">
+            <p class="font-display text-lg">${t.name}</p>
+            <p class="font-accent text-xs tracking-widest uppercase text-white/40 mt-1">${t.role}</p>
+          </div>
+        </div>`).join('');
+
+      document.getElementById('instagramGallery').innerHTML = INSTAGRAM_GALLERY.map((img) =>
+        `<img src="${img}" alt="NOIR ATELIER" loading="lazy">`
+      ).join('');
+    });
+  </script>
+</body>
+</html>

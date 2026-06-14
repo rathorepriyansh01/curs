@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product — NOIR ATELIER</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { 'rose-gold': '#E0AFA0', 'luxury-gold': '#D4AF37', charcoal: '#1A1A1A', 'dark-gray': '#2A2A2A' },
+          fontFamily: { display: ['Playfair Display', 'serif'], editorial: ['Cormorant Garamond', 'serif'], body: ['Inter', 'sans-serif'], accent: ['Outfit', 'sans-serif'] },
+        },
+      },
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500&family=Outfit:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="font-body">
+
+  <div id="loader" class="loader">
+    <div class="loader-logo font-display tracking-widest">NOIR ATELIER</div>
+    <div class="loader-bar"></div>
+  </div>
+
+  <header class="nav-header scrolled">
+    <div class="max-w-[1920px] mx-auto flex items-center justify-between">
+      <button id="mobileMenuOpen" class="lg:hidden text-white" aria-label="Open menu"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M3 12h18M3 6h18M3 18h18"/></svg></button>
+      <nav class="hidden lg:flex items-center gap-8">
+        <a href="shop.html" class="nav-link">Shop</a>
+        <a href="shop.html?category=Luxury+Watches" class="nav-link">Watches</a>
+        <a href="shop.html?category=Handbags" class="nav-link">Handbags</a>
+      </nav>
+      <a href="index.html" class="font-display text-xl lg:text-2xl tracking-[0.3em] absolute left-1/2 -translate-x-1/2">NOIR</a>
+      <div class="flex items-center gap-5">
+        <button data-search-open class="text-white/70 hover:text-white transition-colors" aria-label="Search"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg></button>
+        <a href="cart.html" class="relative text-white/70 hover:text-white transition-colors" aria-label="Cart"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg><span class="cart-badge hidden">0</span></a>
+      </div>
+    </div>
+  </header>
+
+  <div id="mobileMenu" class="mobile-menu">
+    <button id="mobileMenuClose" class="absolute top-6 right-6 text-white" aria-label="Close menu"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+    <a href="index.html" class="mobile-menu-link">Home</a>
+    <a href="shop.html" class="mobile-menu-link">Shop</a>
+    <a href="cart.html" class="mobile-menu-link">Cart</a>
+  </div>
+
+  <div id="searchOverlay" class="search-overlay">
+    <button id="searchClose" class="absolute top-6 right-6 text-white/60 hover:text-white transition-colors" aria-label="Close search"><svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+    <div class="flex-1 flex flex-col justify-center">
+      <input id="searchInput" type="text" class="search-input" placeholder="Search luxury..." autocomplete="off">
+      <div id="searchResults" class="search-results"></div>
+    </div>
+  </div>
+
+  <div id="fullscreenPreview" class="fullscreen-preview">
+    <img id="previewImage" src="" alt="Product preview">
+  </div>
+
+  <main class="pt-24" id="productMain">
+    <!-- Product content injected by JS -->
+  </main>
+
+  <footer class="border-t border-white/6 py-12 px-6 text-center">
+    <p class="font-body text-xs text-white/30">&copy; 2026 NOIR ATELIER. All rights reserved.</p>
+  </footer>
+
+  <script src="js/products.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    let currentProduct = null;
+    let selectedImage = 0;
+    let quantity = 1;
+
+    function renderProduct(product) {
+      currentProduct = product;
+      document.title = `${product.name} — NOIR ATELIER`;
+
+      const specsHtml = Object.entries(product.specs).map(([k, v]) =>
+        `<div class="flex justify-between py-4 border-b border-white/6"><span class="font-accent text-xs tracking-widest uppercase text-white/40">${k}</span><span class="font-body text-sm">${v}</span></div>`
+      ).join('');
+
+      const thumbsHtml = product.images.map((img, i) =>
+        `<div class="gallery-thumb aspect-[3/4] overflow-hidden ${i === 0 ? 'active' : ''}" data-index="${i}"><img src="${img}" alt="" class="w-full h-full object-cover" loading="lazy"></div>`
+      ).join('');
+
+      document.getElementById('productMain').innerHTML = `
+        <section class="px-6 lg:px-12 py-12 max-w-[1920px] mx-auto">
+          <nav class="font-accent text-xs tracking-widest uppercase text-white/40 mb-12 reveal">
+            <a href="index.html" class="hover:text-white transition-colors">Home</a>
+            <span class="mx-3">/</span>
+            <a href="shop.html" class="hover:text-white transition-colors">Shop</a>
+            <span class="mx-3">/</span>
+            <a href="shop.html?category=${encodeURIComponent(product.category)}" class="hover:text-white transition-colors">${product.category}</a>
+          </nav>
+
+          <div class="grid lg:grid-cols-2 gap-12 lg:gap-20">
+            <!-- Gallery -->
+            <div class="reveal-left">
+              <div class="gallery-main aspect-[3/4] mb-4" id="galleryMain">
+                <img id="mainImage" src="${product.images[0]}" alt="${product.name}">
+              </div>
+              <div class="grid grid-cols-4 gap-3">${thumbsHtml}</div>
+            </div>
+
+            <!-- Product Info -->
+            <div class="lg:sticky lg:top-32 lg:self-start reveal-right">
+              <p class="font-accent text-xs tracking-widest uppercase text-white/40 mb-2">${product.brand}</p>
+              <h1 class="font-display text-4xl lg:text-5xl mb-4">${product.name}</h1>
+              <div class="flex items-center gap-3 mb-6">
+                <div class="flex text-sm">${renderStars(product.rating)}</div>
+                <span class="font-body text-sm text-white/40">${product.rating} (${product.reviews} reviews)</span>
+              </div>
+              <p class="font-display text-3xl text-rose-gold mb-8">${formatPrice(product.price)}</p>
+              <p class="font-body text-white/60 leading-relaxed mb-8">${product.description}</p>
+
+              <div class="flex items-center gap-6 mb-8">
+                <div class="qty-control">
+                  <button class="qty-btn" id="qtyMinus" aria-label="Decrease quantity">−</button>
+                  <span class="qty-value" id="qtyValue">1</span>
+                  <button class="qty-btn" id="qtyPlus" aria-label="Increase quantity">+</button>
+                </div>
+                <button id="wishlistBtn" class="w-12 h-12 border border-white/15 flex items-center justify-center hover:border-rose-gold transition-colors" aria-label="Add to wishlist">
+                  <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                </button>
+              </div>
+
+              <button id="addToCartBtn" class="btn-luxury-filled btn-luxury w-full mb-4">Add to Cart</button>
+              <a href="checkout.html" class="btn-luxury w-full block text-center" onclick="addToCart(${product.id}, quantity)">Buy Now</a>
+
+              <div class="mt-12 pt-8 border-t border-white/6">
+                <p class="font-accent text-xs tracking-widest uppercase text-white/40 mb-4">Complimentary Services</p>
+                <ul class="space-y-3 font-body text-sm text-white/50">
+                  <li class="flex items-center gap-3"><span class="text-rose-gold">✦</span> Free worldwide shipping</li>
+                  <li class="flex items-center gap-3"><span class="text-rose-gold">✦</span> 30-day returns</li>
+                  <li class="flex items-center gap-3"><span class="text-rose-gold">✦</span> Authenticity guaranteed</li>
+                  <li class="flex items-center gap-3"><span class="text-rose-gold">✦</span> Luxury gift packaging</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Specifications -->
+        <section class="py-24 bg-charcoal px-6 lg:px-12">
+          <div class="max-w-3xl mx-auto reveal">
+            <p class="section-label text-center">Details</p>
+            <h2 class="section-title text-center mb-12">Specifications</h2>
+            ${specsHtml}
+          </div>
+        </section>
+
+        <!-- Product Story -->
+        <section class="py-24 px-6 lg:px-12 max-w-[1920px] mx-auto">
+          <div class="grid lg:grid-cols-2 gap-12 items-center">
+            <div class="aspect-[4/3] overflow-hidden reveal-left">
+              <img src="${product.hoverImage}" alt="${product.name} story" class="w-full h-full object-cover" loading="lazy">
+            </div>
+            <div class="reveal-right">
+              <p class="section-label">The Story</p>
+              <h2 class="font-display text-4xl mb-6">Crafted for<br><em class="font-editorial italic text-rose-gold">Excellence</em></h2>
+              <p class="font-body text-white/60 leading-relaxed mb-6">${product.description}</p>
+              <p class="font-editorial text-xl italic text-white/50">Every piece in the NOIR ATELIER collection is a celebration of artisan craftsmanship, designed for those who demand nothing but the extraordinary.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Reviews -->
+        <section class="py-24 bg-charcoal px-6 lg:px-12">
+          <div class="max-w-3xl mx-auto reveal">
+            <p class="section-label text-center">Reviews</p>
+            <h2 class="section-title text-center mb-12">Client Experiences</h2>
+            <div class="space-y-8">
+              <div class="border-b border-white/6 pb-8">
+                <div class="flex items-center gap-2 mb-3">${renderStars(5)}</div>
+                <p class="font-editorial text-lg italic text-white/70 mb-4">"Absolutely stunning quality. The attention to detail is unmatched. This is true luxury."</p>
+                <p class="font-accent text-xs tracking-widest uppercase text-white/40">Verified Purchase — James W.</p>
+              </div>
+              <div class="border-b border-white/6 pb-8">
+                <div class="flex items-center gap-2 mb-3">${renderStars(5)}</div>
+                <p class="font-editorial text-lg italic text-white/70 mb-4">"Exceeded all expectations. The packaging alone feels like a work of art. Will definitely purchase again."</p>
+                <p class="font-accent text-xs tracking-widest uppercase text-white/40">Verified Purchase — Sophia M.</p>
+              </div>
+              <div>
+                <div class="flex items-center gap-2 mb-3">${renderStars(4)}</div>
+                <p class="font-editorial text-lg italic text-white/70 mb-4">"Beautiful craftsmanship and fast delivery. A truly premium experience from start to finish."</p>
+                <p class="font-accent text-xs tracking-widest uppercase text-white/40">Verified Purchase — David L.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Related Products -->
+        <section class="py-24 px-6 lg:px-12 max-w-[1920px] mx-auto">
+          <div class="text-center mb-16 reveal">
+            <p class="section-label">You May Also Like</p>
+            <h2 class="section-title">Related Products</h2>
+          </div>
+          <div id="relatedProducts" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-6 gap-y-12"></div>
+        </section>`;
+
+      initProductEvents(product);
+      const related = PRODUCTS.filter(p => p.category === product.category && p.id !== product.id).slice(0, 4);
+      if (related.length < 4) {
+        related.push(...PRODUCTS.filter(p => p.id !== product.id && !related.includes(p)).slice(0, 4 - related.length));
+      }
+      renderProductGrid(related, 'relatedProducts');
+    }
+
+    function initProductEvents(product) {
+      document.querySelectorAll('.gallery-thumb').forEach(thumb => {
+        thumb.addEventListener('click', () => {
+          selectedImage = Number(thumb.dataset.index);
+          document.getElementById('mainImage').src = product.images[selectedImage];
+          document.querySelectorAll('.gallery-thumb').forEach(t => t.classList.remove('active'));
+          thumb.classList.add('active');
+        });
+      });
+
+      const galleryMain = document.getElementById('galleryMain');
+      const preview = document.getElementById('fullscreenPreview');
+      const previewImg = document.getElementById('previewImage');
+
+      galleryMain.addEventListener('mousemove', (e) => {
+        const rect = galleryMain.getBoundingClientRect();
+        const x = ((e.clientX - rect.left) / rect.width) * 100;
+        const y = ((e.clientY - rect.top) / rect.height) * 100;
+        document.getElementById('mainImage').style.transformOrigin = `${x}% ${y}%`;
+        document.getElementById('mainImage').style.transform = 'scale(1.5)';
+      });
+      galleryMain.addEventListener('mouseleave', () => {
+        document.getElementById('mainImage').style.transform = 'scale(1)';
+      });
+      galleryMain.addEventListener('click', () => {
+        previewImg.src = product.images[selectedImage];
+        preview.classList.add('open');
+      });
+      preview.addEventListener('click', () => preview.classList.remove('open'));
+
+      document.getElementById('qtyMinus').addEventListener('click', () => {
+        if (quantity > 1) { quantity--; document.getElementById('qtyValue').textContent = quantity; }
+      });
+      document.getElementById('qtyPlus').addEventListener('click', () => {
+        quantity++; document.getElementById('qtyValue').textContent = quantity;
+      });
+
+      document.getElementById('addToCartBtn').addEventListener('click', () => addToCart(product.id, quantity));
+
+      const wishBtn = document.getElementById('wishlistBtn');
+      if (isInWishlist(product.id)) wishBtn.querySelector('svg').setAttribute('fill', 'currentColor');
+      wishBtn.addEventListener('click', () => {
+        toggleWishlist(product.id);
+        wishBtn.querySelector('svg').setAttribute('fill', isInWishlist(product.id) ? 'currentColor' : 'none');
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const id = new URLSearchParams(window.location.search).get('id');
+      const product = getProductById(id);
+      if (!product) {
+        document.getElementById('productMain').innerHTML = `
+          <div class="text-center py-32">
+            <h1 class="font-display text-4xl mb-6">Product Not Found</h1>
+            <a href="shop.html" class="btn-luxury">Return to Shop</a>
+          </div>`;
+        return;
+      }
+      renderProduct(product);
+    });
+  </script>
+</body>
+</html>

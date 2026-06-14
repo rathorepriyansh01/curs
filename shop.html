@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop — NOIR ATELIER</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { 'rose-gold': '#E0AFA0', 'luxury-gold': '#D4AF37', charcoal: '#1A1A1A', 'dark-gray': '#2A2A2A' },
+          fontFamily: { display: ['Playfair Display', 'serif'], editorial: ['Cormorant Garamond', 'serif'], body: ['Inter', 'sans-serif'], accent: ['Outfit', 'sans-serif'] },
+        },
+      },
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500&family=Outfit:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="font-body">
+
+  <div id="loader" class="loader">
+    <div class="loader-logo font-display tracking-widest">NOIR ATELIER</div>
+    <div class="loader-bar"></div>
+  </div>
+
+  <header class="nav-header scrolled">
+    <div class="max-w-[1920px] mx-auto flex items-center justify-between">
+      <button id="mobileMenuOpen" class="lg:hidden text-white" aria-label="Open menu">
+        <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+      </button>
+      <nav class="hidden lg:flex items-center gap-8">
+        <a href="shop.html" class="nav-link active">Shop</a>
+        <a href="shop.html?category=Luxury+Watches" class="nav-link">Watches</a>
+        <a href="shop.html?category=Handbags" class="nav-link">Handbags</a>
+      </nav>
+      <a href="index.html" class="font-display text-xl lg:text-2xl tracking-[0.3em] absolute left-1/2 -translate-x-1/2">NOIR</a>
+      <div class="flex items-center gap-5">
+        <button data-search-open class="text-white/70 hover:text-white transition-colors" aria-label="Search">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        </button>
+        <a href="cart.html" class="relative text-white/70 hover:text-white transition-colors" aria-label="Cart">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span class="cart-badge hidden">0</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <div id="mobileMenu" class="mobile-menu">
+    <button id="mobileMenuClose" class="absolute top-6 right-6 text-white" aria-label="Close menu"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+    <a href="index.html" class="mobile-menu-link">Home</a>
+    <a href="shop.html" class="mobile-menu-link">Shop</a>
+    <a href="cart.html" class="mobile-menu-link">Cart</a>
+  </div>
+
+  <div id="searchOverlay" class="search-overlay">
+    <button id="searchClose" class="absolute top-6 right-6 text-white/60 hover:text-white transition-colors" aria-label="Close search"><svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+    <div class="flex-1 flex flex-col justify-center">
+      <input id="searchInput" type="text" class="search-input" placeholder="Search luxury..." autocomplete="off">
+      <div id="searchResults" class="search-results"></div>
+    </div>
+  </div>
+
+  <main class="pt-24">
+    <!-- Shop Hero -->
+    <section class="relative h-[50vh] min-h-[400px] flex items-end overflow-hidden">
+      <img src="https://images.unsplash.com/photo-1445205170230-053b83016050?w=1920&q=85" alt="Shop" class="absolute inset-0 w-full h-full object-cover">
+      <div class="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent"></div>
+      <div class="relative z-10 px-6 lg:px-12 pb-16 max-w-[1920px] mx-auto w-full reveal">
+        <p class="section-label">The Collection</p>
+        <h1 class="font-display text-5xl lg:text-7xl" id="shopTitle">All Products</h1>
+        <p class="font-body text-white/50 mt-4" id="productCount"></p>
+      </div>
+    </section>
+
+    <!-- Filters -->
+    <section class="sticky top-[60px] z-50 bg-black/95 backdrop-blur-xl border-b border-white/6 py-4 px-6 lg:px-12">
+      <div class="max-w-[1920px] mx-auto flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div class="flex gap-2 overflow-x-auto pb-2 lg:pb-0 scrollbar-hide" id="categoryFilters"></div>
+        <div class="flex items-center gap-4">
+          <select id="sortSelect" class="luxury-select text-xs tracking-widest uppercase min-w-[160px]">
+            <option value="featured">Featured</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="rating">Top Rated</option>
+            <option value="name">Name A-Z</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <!-- Product Grid -->
+    <section class="py-16 px-6 lg:px-12 max-w-[1920px] mx-auto">
+      <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-x-6 gap-y-12"></div>
+      <div id="emptyState" class="hidden text-center py-24">
+        <p class="font-display text-3xl text-white/30 mb-4">No products found</p>
+        <a href="shop.html" class="btn-luxury">View All Products</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-white/6 py-12 px-6 text-center">
+    <p class="font-body text-xs text-white/30">&copy; 2026 NOIR ATELIER. All rights reserved.</p>
+  </footer>
+
+  <script src="js/products.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    let activeCategory = 'all';
+    let sortBy = 'featured';
+
+    function getFilteredProducts() {
+      let products = activeCategory === 'all' ? [...PRODUCTS] : getProductsByCategory(activeCategory);
+      switch (sortBy) {
+        case 'price-asc': products.sort((a, b) => a.price - b.price); break;
+        case 'price-desc': products.sort((a, b) => b.price - a.price); break;
+        case 'rating': products.sort((a, b) => b.rating - a.rating); break;
+        case 'name': products.sort((a, b) => a.name.localeCompare(b.name)); break;
+        default: products.sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0));
+      }
+      return products;
+    }
+
+    function renderShop() {
+      const products = getFilteredProducts();
+      const grid = document.getElementById('productGrid');
+      const empty = document.getElementById('emptyState');
+      document.getElementById('productCount').textContent = `${products.length} pieces`;
+
+      if (products.length === 0) {
+        grid.classList.add('hidden');
+        empty.classList.remove('hidden');
+        return;
+      }
+      grid.classList.remove('hidden');
+      empty.classList.add('hidden');
+      grid.innerHTML = products.map(renderProductCard).join('');
+      initScrollReveal();
+    }
+
+    function setCategory(cat) {
+      activeCategory = cat;
+      document.getElementById('shopTitle').textContent = cat === 'all' ? 'All Products' : cat;
+      document.querySelectorAll('.filter-pill').forEach(p => {
+        p.classList.toggle('active', p.dataset.category === cat);
+      });
+      renderShop();
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const params = new URLSearchParams(window.location.search);
+      const catParam = params.get('category');
+
+      const filtersEl = document.getElementById('categoryFilters');
+      filtersEl.innerHTML = `<button class="filter-pill active" data-category="all">All</button>` +
+        CATEGORIES.map(c => `<button class="filter-pill" data-category="${c}">${c}</button>`).join('');
+
+      filtersEl.addEventListener('click', (e) => {
+        if (e.target.classList.contains('filter-pill')) setCategory(e.target.dataset.category);
+      });
+
+      document.getElementById('sortSelect').addEventListener('change', (e) => {
+        sortBy = e.target.value;
+        renderShop();
+      });
+
+      if (catParam) setCategory(catParam);
+      else renderShop();
+    });
+  </script>
+</body>
+</html>
